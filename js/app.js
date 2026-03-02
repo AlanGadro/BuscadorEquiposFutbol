@@ -1,11 +1,7 @@
-
 const formulario = document.querySelector('.search-form')
 let equipoBuscado;
 
-
 formulario.addEventListener('submit', formSubmit)
-
-
 
 function buscarEquipo(equipoBuscado) {
     fetch(`https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=${equipoBuscado}`)
@@ -17,22 +13,19 @@ function buscarEquipo(equipoBuscado) {
             }
         })
         .then(resultado => mostrarEquipo(resultado.teams[0]))
-        .catch(error => alerta('El equipo no se encontro', 'error'));
+        .catch(() => alerta('El equipo no se encontro', 'error'));
 }
-
 
 function formSubmit(e) {
     e.preventDefault();
     
     equipoBuscado = document.querySelector('form #search').value.trim();
 
-    if(equipoBuscado === '') {
+    if(equipoBuscado === '' || equipoBuscado.length < 3 || equipoBuscado.length > 30 || isNaN(equipoBuscado) === false) {
         alerta('El equipo es incorrecto', 'error')
         return;
     }
-
     buscarEquipo(equipoBuscado);
-    
 }
 
 function alerta(msj, tipo) {
