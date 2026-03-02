@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Bebas Neue', cursive;
+  background: radial-gradient(ellipse at center, #006400 0%, #013220 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.container {
+  position: relative;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #00ff73;
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-shadow: 0 0 25px #00ff73;
+  text-align: center;
+}
+
+p, h1, h2, h3, h4 {
+  color: #00ff73;
+}
+
+h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-form input {
+  padding: 15px;
+  font-size: clamp(16px, 3vw, 18px);
+  border: 2px solid #00ff73;
+  border-radius: 10px;
+  background-color: #111;
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.search-form button {
+  padding: 15px;
+  font-size: clamp(16px, 3vw, 20px);
+  background-color: #00ff73;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.search-form button:hover {
+  background-color: #00cc5c;
+  transform: translateY(-2px);
+}
+
+.divInfo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 40px 0;
+  width: 100%;
+}
+
+.divCancha, .divEquipo, .divInfoExtra {
+  background: rgba(0,255,115,0.08);
+  border: 2px solid #00ff73;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 20px #00ff7344;
+}
+
+.divCancha {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+}
+
+.divCancha h2 {
+    font-size: 1.8rem;
+    color: #00ff73;
+    margin-bottom: 5px;
+}
+
+.divCancha h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.divInfoExtra {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.divInfoExtra .descripcion {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.divInfoExtra .descripcion::-webkit-scrollbar {
+  width: 8px;
+}
+
+.divInfoExtra .descripcion::-webkit-scrollbar-track {
+  background: rgba(0,255,115,0.08);
+  border-radius: 4px;
+}
+
+.divInfoExtra .descripcion::-webkit-scrollbar-thumb {
+  background: #00ff73;
+  border-radius: 4px;
+}
+
+.cuadro {
+  width: min(100%, 320px);
+  height: min(100%, 320px);
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,255,115,0.08);
+  border: 2px solid #00ff73;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 20px #00ff7344;
+}
+
+.cuadro img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.arrow-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.arrow-back:hover {
+  transform: scale(1.1);
+}
+
+/* Estilos para tablets */
+@media (max-width: 968px) {
+  .divInfo {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .divInfoExtra {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Estilos para móviles */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+
+  .divInfo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cuadro {
+    width: min(100%, 250px);
+    height: min(100%, 250px);
+  }
+
+  .arrow-back {
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alerta {
+  padding: 15px 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: bold;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.error {
+  background-color: #ff4d4f;
+  color: white;
+  border: 2px solid #cc0000;
+}
+
+.exito {
+  background-color: #4caf50;
+  color: white;
+  border: 2px solid #2e7d32;
+}
